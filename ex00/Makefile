@@ -1,4 +1,4 @@
-MAME = clap
+NAME = clap
 CXX = c++
 CXXFLAGS = -Wall -Werror -Wextra -std=c++98
 SRC = ClapTrap.cpp main.cpp 
@@ -7,10 +7,10 @@ OBJ = ClapTrap.o main.o
 all:$(NAME)
 
 $(NAME):$(OBJ)
-	$(SRC) $(CXX) $(CXXFLAGS) -o $(NAME)
+	$(CXX) $(CXXFLAGS) $(OBJ) -o $(NAME)
 
 $(OBJ):$(SRC)
-	$(SRC) $(CXX) $(CXXFLAGS) -c $(OBJ)
+	$(CXX) $(CXXFLAGS) -c $(SRC)
 
 clean:
 	rm -rf $(OBJ)
