@@ -1,0 +1,23 @@
+# Derlenmiş obje ve ikili (binary) dosyalar
+*.o
+*.out
+*.a
+*.so
+*.dylib
+*.dSYM/
+
+# Çalıştırılabilir (executable) proje dosyaları
+claptrap
+scavtrap
+fragtrap
+diamondtrap
+a.out
+
+# Editör ve IDE klasörleri
+.vscode/
+.idea/
+
+# macOS ve Linux sistem/çöp dosyaları
+.DS_Store
+*.swp
+*~
