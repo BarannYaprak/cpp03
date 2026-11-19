@@ -6,7 +6,7 @@
 /*   By: byaprak <byaprak@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 17:43:27 by byaprak           #+#    #+#             */
-/*   Updated: 2026/11/18 22:24:05 by byaprak          ###   ########.fr       */
+/*   Updated: 2026/11/19 20:05:15 by byaprak          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ ClapTrap::ClapTrap(const ClapTrap &object)
 }
 ClapTrap::~ClapTrap()
 {
-	std::cout << "ClapTrap destructed" << std::endl;
+	std::cout << "ClapTrap " << this->_Name << " destructed" << std::endl;
 }
 ClapTrap& ClapTrap::operator=(const ClapTrap& copy)
 {
@@ -53,12 +53,13 @@ ClapTrap& ClapTrap::operator=(const ClapTrap& copy)
 }
 void ClapTrap::attack(const std::string& target)
 {
-	if (this->_Hitpoints != 0 && this->_Energypoints != 0)
+	if (this->_Hitpoints > 0 && this->_Energypoints > 0)
 	{
 		
-		std::cout << "ClapTrap " << this->_Name << " attacks " 
-			<< target << " causing " << this->_AttackDamage << " points of damage " << std::endl;
 		this->_Energypoints--;
+		std::cout << "ClapTrap " << this->_Name << " attacks " 
+			<< target << " causing " << this->_AttackDamage << " points of damage " 
+			<< "new energypoints:" << this->_Energypoints << std::endl;
 	}
 	else
 	{
@@ -68,26 +69,29 @@ void ClapTrap::attack(const std::string& target)
 }
 void ClapTrap::takeDamage(unsigned int amount)
 {
-	if (this->_Hitpoints != 0 && this->_Energypoints != 0)
+	if (this->_Hitpoints > 0 && this->_Energypoints > 0)
 	{	
 		this->_Hitpoints -= amount;
 		std::cout << "ClapTrap " << this->_Name << " takes " 
-			<< amount << " points of damage" << std::endl;
+			<< amount << " points of damage " << "new hitpoints:" 
+			<< this->_Hitpoints << std::endl;
 	}
 	else
 	{
 		std::cout << "ClapTrap " << this->_Name 
-			<< " is already out of hit points!" << std::endl;
+			<< " is already out of hit points! " << "hitpoints:" 
+			<< this->_Hitpoints << std::endl;
 	}
 }
 void ClapTrap::beRepaired(unsigned int amount)
 {
-	if (this->_Hitpoints != 0 && this->_Energypoints != 0)
+	if (this->_Hitpoints > 0 && this->_Energypoints > 0)
 	{
 		this->_Hitpoints += amount;
 		this->_Energypoints--;
 		std::cout << this->_Name << " repairs it self, getting " << amount 
-			<< " hit points back" << std::endl;
+			<< " hit points back" << "new hitpoints:"
+			<< this->_Hitpoints << std::endl;
 	}
 	else
 	{	
