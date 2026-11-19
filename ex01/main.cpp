@@ -6,7 +6,7 @@
 /*   By: byaprak <byaprak@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 01:37:03 by byaprak           #+#    #+#             */
-/*   Updated: 2026/11/18 22:54:23 by byaprak          ###   ########.fr       */
+/*   Updated: 2026/11/19 20:40:23 by byaprak          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ int main(void)
     {
         ScavTrap scav2("Serena");
 
-        scav2.attack("Düşman Robot"); // ScavTrap'e özel attack (20 hasar vermeli)
+        scav2.attack("Dusman Robot"); // ScavTrap'e özel attack (20 hasar vermeli)
         scav2.takeDamage(30);         // 100 - 30 = 70 HP kalmalı
         scav2.beRepaired(15);         // 70 + 15 = 85 HP kalmalı (1 enerji harcar)
         scav2.guardGate();            // Kapı tutucu modu duyurusu
@@ -35,13 +35,12 @@ int main(void)
     {
         ScavTrap original("Orijinal");
         original.takeDamage(40); // Canı 60'a düştü
-
         std::cout << "\n--- Kopya Kurucu Çağrılıyor ---" << std::endl;
         ScavTrap copy(original); // Kopya oluşturuluyor
         copy.guardGate();
 
         std::cout << "\n--- Atama Operatörü (operator=) Çağrılıyor ---" << std::endl;
-        ScavTrap assigned("Geçici");
+        ScavTrap assigned("Gecici");
         assigned = original;
         assigned.guardGate();
     }
