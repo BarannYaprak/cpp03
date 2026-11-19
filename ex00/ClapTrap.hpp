@@ -6,7 +6,7 @@
 /*   By: byaprak <byaprak@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 16:04:57 by byaprak           #+#    #+#             */
-/*   Updated: 2026/11/17 23:54:43 by byaprak          ###   ########.fr       */
+/*   Updated: 2026/11/18 20:38:05 by byaprak          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,7 @@ class ClapTrap
 	public:
 		ClapTrap();
 		ClapTrap(std::string name);
-		ClapTrap(ClapTrap &object);
+		ClapTrap(const ClapTrap &object);
 		~ClapTrap();
 		ClapTrap& operator=(const ClapTrap& copy);
 		void attack(const std::string& target);

@@ -6,7 +6,7 @@
 /*   By: byaprak <byaprak@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 17:43:27 by byaprak           #+#    #+#             */
-/*   Updated: 2026/11/18 02:06:32 by byaprak          ###   ########.fr       */
+/*   Updated: 2026/11/18 23:38:33 by byaprak          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,31 +30,34 @@ ClapTrap::ClapTrap(std::string name)
 	this->_Name = name;
 	std::cout << "ClapTrap " << name << " constructed" << std::endl;
 }
-ClapTrap::ClapTrap(ClapTrap &object)
+ClapTrap::ClapTrap(const ClapTrap &object)
 {
-	*this = object;
 	std::cout << "ClapTrap copy constructor called" << std::endl;
+	*this = object;
 }
 ClapTrap::~ClapTrap()
 {
-	std::cout << "ClapTrap destructed" << std::endl;
+	std::cout << "ClapTrap" << this->_Name << "destructed" << std::endl;
 }
 ClapTrap& ClapTrap::operator=(const ClapTrap& copy)
 {
-	this->_AttackDamage = copy._AttackDamage;
-	this->_Energypoints = copy._Energypoints;
-	this->_Hitpoints = copy._Hitpoints;
-	this->_Name = copy._Name;
 	std::cout << "ClapTrap copy assignment operator called" << std::endl;
+	if(this != &copy)
+	{	
+		this->_AttackDamage = copy._AttackDamage;
+		this->_Energypoints = copy._Energypoints;
+		this->_Hitpoints = copy._Hitpoints;
+		this->_Name = copy._Name;
+	}
 	return (*this);
 }
 void ClapTrap::attack(const std::string& target)
 {
-	if (this->_Hitpoints != 0 && this->_Energypoints != 0)
+	if (this->_Hitpoints > 0 && this->_Energypoints > 0)
 	{
 		
 		std::cout << "ClapTrap " << this->_Name << " attacks " 
-			<< target << " causing " << this->_AttackDamage << " points of damage " << std::endl;
+			<< target << ", causing " << this->_AttackDamage << " points of damage! " << std::endl;
 		this->_Energypoints--;
 	}
 	else
