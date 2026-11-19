@@ -1,4 +1,4 @@
-NAME = clap
+NAME = claptrap
 CXX = c++
 CXXFLAGS = -Wall -Werror -Wextra -std=c++98
 SRC = ClapTrap.cpp main.cpp 
