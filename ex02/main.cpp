@@ -6,7 +6,7 @@
 /*   By: byaprak <byaprak@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 01:37:03 by byaprak           #+#    #+#             */
-/*   Updated: 2026/11/20 00:48:59 by byaprak          ###   ########.fr       */
+/*   Updated: 2026/12/05 17:07:40 by byaprak          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,34 +15,31 @@
 
 int main(void)
 {
-    std::cout << "=== 1. KURUCU VE YIKICI SIRALAMASI TESTI ===" << std::endl;
+    std::cout << "===  KURUCU VE YIKICI SIRALAMASI TESTI ===" << std::endl;
     {
-        // Blok içinde oluşturup blok çıkışında destructor sırasını gözlemleyelim
-        // Önce ClapTrap, sonra FragTrap kurulmalı; ters sırada yıkılmalı.
         FragTrap frag1("Fraggy");
     }
 
-    std::cout << "\n=== 2. TEMEL SALDIRI VE YETENEK TESTI ===" << std::endl;
+    std::cout << "\n===  TEMEL SALDIRI VE YETENEK TESTI ===" << std::endl;
     {
         FragTrap frag2("Fragger");
 
-        // FragTrap ClapTrap'in attack fonksiyonunu kullanır (30 hasar vermeli)
         frag2.attack("Hedef Kukla"); 
-        frag2.takeDamage(40);         // 100 - 40 = 60 HP kalmalı
-        frag2.beRepaired(20);         // 60 + 20 = 80 HP kalmalı (1 enerji harcar)
-        frag2.highFivesGuys();        // FragTrap'e özel yüksek beşlik duyurusu
+        frag2.takeDamage(40);
+        frag2.beRepaired(20);
+        frag2.highFivesGuys();
     }
 
-    std::cout << "\n=== 3. KOPYA KURUCU VE ATAMA OPERATÖRÜ TESTI ===" << std::endl;
+    std::cout << "\n===  KOPYA KURUCU VE ATAMA OPERATÖRÜ TESTI ===" << std::endl;
     {
         FragTrap original("OrijinalFrag");
-        original.takeDamage(50); // Canı 50'ye düştü
+        original.takeDamage(50);
 
-        std::cout << "\n--- Kopya Kurucu Çağrılıyor ---" << std::endl;
-        FragTrap copy(original); // Kopya oluşturuluyor
+        std::cout << "\n--- Kopya Kurucu Çağriliyor ---" << std::endl;
+        FragTrap copy(original);
         copy.highFivesGuys();
 
-        std::cout << "\n--- Atama Operatörü (operator=) Çağrılıyor ---" << std::endl;
+        std::cout << "\n--- Atama Operatörü (operator=) Çağriliyor ---" << std::endl;
         FragTrap assigned("Geçici");
         assigned = original;
         assigned.highFivesGuys();
@@ -52,14 +49,11 @@ int main(void)
     {
         FragTrap deadFrag("BitikFrag");
         
-        // Robotu "öldürelim"
         deadFrag.takeDamage(100);
-        
-        // Ölü robot eylem yapamamalı
         deadFrag.attack("Hedef");
         deadFrag.beRepaired(20);
     }
 
-    std::cout << "\n=== TESTLER TAMAMLANDI ===" << std::endl;
+    std::cout << "\n=== Son ===" << std::endl;
     return 0;
 }

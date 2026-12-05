@@ -6,7 +6,7 @@
 /*   By: byaprak <byaprak@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 01:37:03 by byaprak           #+#    #+#             */
-/*   Updated: 2026/11/18 01:41:11 by byaprak          ###   ########.fr       */
+/*   Updated: 2026/12/05 16:37:54 by byaprak          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 int main(void)
 {
     std::cout << "========================================" << std::endl;
-    std::cout << "  1. TEST: Kurucular ve Temel Eylemler  " << std::endl;
+    std::cout << "  Kurucular ve Temel Eylemler  " << std::endl;
     std::cout << "========================================" << std::endl;
     ClapTrap clapA("Clappy");
     ClapTrap clapB("Trappy");
@@ -26,7 +26,7 @@ int main(void)
     clapB.beRepaired(5);
 
     std::cout << "\n========================================" << std::endl;
-    std::cout << "  2. TEST: Canın 0'a Düşmesi (Nakavt)  " << std::endl;
+    std::cout << "  Canin 0'a Düşmesi  " << std::endl;
     std::cout << "========================================" << std::endl;
     clapB.takeDamage(15);
     
@@ -34,7 +34,7 @@ int main(void)
     clapB.beRepaired(10);
 
     std::cout << "\n========================================" << std::endl;
-    std::cout << "  3. TEST: Enerjinin Bitmesi            " << std::endl;
+    std::cout << "  Enerjinin Bitmesi            " << std::endl;
     std::cout << "========================================" << std::endl;
     for (int i = 0; i < 9; i++)
     {
@@ -45,7 +45,7 @@ int main(void)
     clapA.beRepaired(5);
 
     std::cout << "\n========================================" << std::endl;
-    std::cout << "  4. TEST: Ortodoks Kanonik Form        " << std::endl;
+    std::cout << "  Ortodoks Kanonik Form        " << std::endl;
     std::cout << "========================================" << std::endl;
     ClapTrap original("Original");
     ClapTrap copyConstructed(original);
@@ -53,7 +53,7 @@ int main(void)
     assigned = original;
 
     std::cout << "\n========================================" << std::endl;
-    std::cout << "  PROGRAM SONU: Yıkıcılar Çağrılıyor    " << std::endl;
+    std::cout << "  Yikicilar cagriliyor    " << std::endl;
     std::cout << "========================================" << std::endl;
 
     return 0;

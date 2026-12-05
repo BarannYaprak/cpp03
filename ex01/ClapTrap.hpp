@@ -6,12 +6,12 @@
 /*   By: byaprak <byaprak@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 16:04:57 by byaprak           #+#    #+#             */
-/*   Updated: 2026/11/18 20:37:04 by byaprak          ###   ########.fr       */
+/*   Updated: 2026/12/05 17:12:00 by byaprak          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef CLAPTRAP_HPP
-#define CLAPTRAPP_HPP
+#define CLAPTRAP_HPP
 #include<string>
 
 class ClapTrap
